@@ -16,11 +16,11 @@ const pageTransition = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [contactSubject, setContactSubject] = useState("1-week sprint ($7,500)");
+  const [contactSubject, setContactSubject] = useState("Full-time role");
 
   useEffect(() => {
     const handler = (e: any) => {
-      setContactSubject(e.detail?.subject || "1-week sprint ($7,500)");
+      setContactSubject(e.detail?.subject || "Full-time role");
       setIsContactOpen(true);
     };
     window.addEventListener("open-contact-modal", handler);

@@ -54,7 +54,7 @@ export default function NotFound() {
             </Link>
             <Button
               variant="outline"
-              onClick={() => openContactModal("1-week sprint ($7,500)")}
+              onClick={() => openContactModal("Full-time role")}
               className="border-[#281B16]/25 bg-transparent hover:bg-[#281B16] hover:text-[#F2EAE0] text-[#281B16] font-sans text-xs sm:text-sm uppercase tracking-[0.14em] font-bold rounded-full px-6 h-12 cursor-pointer"
             >
               <Calendar className="w-4 h-4 mr-2 text-[#FE299E]" /> Book 1-Week Sprint · $7,500

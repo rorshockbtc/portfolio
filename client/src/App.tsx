@@ -26,6 +26,7 @@ function Router() {
             <Route path="/" component={Portfolio} />
             <Route path="/case-studies/:slug" component={CaseStudyPage} />
             <Route path="/studio">{() => { window.location.replace("https://colonhyphenbracket.pink/studio"); return null; }}</Route>
+            <Route path="/contact">{() => { window.location.replace("https://colonhyphenbracket.pink/contact"); return null; }}</Route>
             <Route component={NotFound} />
           </Switch>
         </Layout>

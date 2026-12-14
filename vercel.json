@@ -4,7 +4,9 @@
   "buildCommand": "npm run build",
   "redirects": [
     { "source": "/studio", "destination": "https://colonhyphenbracket.pink/studio", "permanent": true },
-    { "source": "/studio/:path*", "destination": "https://colonhyphenbracket.pink/studio", "permanent": true }
+    { "source": "/studio/:path*", "destination": "https://colonhyphenbracket.pink/studio", "permanent": true },
+    { "source": "/contact", "destination": "https://colonhyphenbracket.pink/contact", "permanent": true },
+    { "source": "/contact/:path*", "destination": "https://colonhyphenbracket.pink/contact", "permanent": true }
   ],
   "rewrites": [
     {

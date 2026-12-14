@@ -51,10 +51,11 @@ export default function ContactFormModal({
   const [lastDraft, setLastDraft] = useState<ContactFormValues | null>(null);
 
   const intentOptions = [
-    "Full-time role (Staff / Principal)",
+    "Full-time role",
+    "Contract or contract-to-hire",
+    "Single-day build ($1,500)",
     "1-week sprint ($7,500)",
-    "Fractional principal partner (starts at $15k/mo)",
-    "Single-day build or custom scope",
+    "Monthly retainer (flexible)",
   ];
 
   const form = useForm<ContactFormValues>({

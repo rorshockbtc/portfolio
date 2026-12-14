@@ -171,7 +171,7 @@ export default function Portfolio() {
               className="font-sans text-sm sm:text-base text-[#5C4840] mb-6 sm:mb-8"
             >
               <span className="text-[#FE299E] font-semibold mr-2">: - ]</span>
-              Principal Product Designer · Design Systems & UX Architect
+              Product Designer · Design Systems & UX Architect
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -399,11 +399,11 @@ export default function Portfolio() {
             Let&apos;s build something serious.
           </h2>
           <p className="mt-5 text-lg sm:text-xl text-[#5C4840] max-w-[48ch] mx-auto">
-            Open to Staff and Principal roles in product design, design systems, and AI—full-time or contract. I also take on client projects: website rebuilds, migrations off bad setups, and small web apps built from scratch. I reply to every note personally.
+            Open to Senior, Lead, Staff, and Principal roles in product design, design systems, and AI—full-time, contract, or contract-to-hire. I also take on client projects: website rebuilds, migrations off bad setups, and small web apps built from scratch. I reply to every note personally.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <button
-              onClick={() => openContactModal("Full-time role (Staff / Principal)")}
+              onClick={() => openContactModal("Full-time role")}
               className="inline-flex items-center gap-2.5 min-h-[44px] px-8 py-4 rounded-full bg-[#FE299E] hover:bg-[#D1007E] text-white text-base font-medium cursor-pointer"
               data-testid="button-contact-close"
             >
@@ -421,7 +421,7 @@ export default function Portfolio() {
             className="mt-10 pt-8 border-t border-[#D3C7B5] text-sm sm:text-base text-[#5C4840]"
             data-testid="portfolio-studio-handoff"
           >
-            Need a principal architect next week without a full-time hire? Book a $7,500 one-week sprint or fractional partnership ($15k+/mo) via{" "}
+            Need help without a full-time hire? Single-day builds are $1,500, a one-week sprint is $7,500, and monthly retainers are flexible to your budget. Details at{" "}
             <a
               href="https://colonhyphenbracket.pink/studio"
               target="_blank"

@@ -78,7 +78,7 @@ export default function Navigation() {
             Studio ↗
           </a>
           <button
-            onClick={() => openContactModal("Full-time role (Staff / Principal)")}
+            onClick={() => openContactModal("Full-time role")}
             className="min-h-[44px] px-5 inline-flex items-center rounded-full bg-[#281B16] hover:bg-[#FE299E] text-[#F2EAE0] text-sm font-medium transition-colors cursor-pointer"
             data-testid="nav-cta-contact"
           >
