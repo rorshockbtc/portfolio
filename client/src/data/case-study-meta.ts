@@ -19,7 +19,7 @@ export const CASE_STUDY_META: Record<string, CaseStudyMeta> = {
   },
   unitedhealth: {
     name: "UnitedHealth Group",
-    headline: "Transformed fragmented patient mobile experiences and enterprise cybersecurity operations into unified, scalable systems.",
+    headline: "Native patient apps for 35 million patients.",
     myRole: "Senior Product Experience Designer (Fusion)",
     domain: "Healthcare at scale & cybersecurity",
   },

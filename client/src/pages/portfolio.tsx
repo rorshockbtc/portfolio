@@ -30,35 +30,48 @@ function FadeUp({
   );
 }
 
-/* ─── Selected work: the six projects a hiring manager should see first ─── */
-const FEATURED = [
+/* ─── Selected work: enterprise proof first, then client work, then shipped R&D ───
+ * `outcome` lines are drawn verbatim from the résumé (kyle-cyree-resume.pdf).
+ * Never invent or inflate them (see AGENTS.md §2.4). */
+const FEATURED: {
+  slug: string;
+  client: string;
+  title: string;
+  tag: string;
+  image: string;
+  outcome?: string;
+}[] = [
   {
     slug: "custodia",
     client: "Custodia Bank",
     title: "A Federal Reserve–grade bank, designed from zero.",
-    tag: "First design hire · Regulated banking",
+    tag: "Lead Product Designer · first design hire · Regulated banking",
+    outcome: "Fed core-banking prototype in 30 days · Figma-to-React design system in 6 weeks",
     image: "/images/custodia/mm-01.png",
   },
   {
     slug: "unitedhealth",
     client: "UnitedHealth Group",
-    title: "Care navigation for 35 million patients.",
-    tag: "Principal lead · Healthcare at scale",
+    title: "Native patient apps for 35 million patients.",
+    tag: "Principal mobile designer · Healthcare at scale",
+    outcome: "Est. $100M+ impact from HealthKit adoption · 80% of Android, 50% of iOS workflows",
     image: "/images/uhg/uhg-hero.png",
   },
   {
     slug: "walmart",
     client: "Walmart",
     title: "Search and content tools for 3 million associates.",
-    tag: "Staff designer · Enterprise retail",
+    tag: "Senior UX architect · Enterprise search",
+    outcome: "Information architecture & design-system patterns for the flagship internal search platform",
     image: "/images/walmart/walmart-search-results.png",
   },
   {
-    slug: "pipes",
-    client: "Pipes",
-    title: "A knowledge marketplace where people get paid when AI reads their work.",
-    tag: "Founder & architect · AI protocol",
-    image: "/images/pipes/pipes-hero.png",
+    slug: "chicuinaco",
+    client: "Chicuinaco · client",
+    title: "A four-language site for a mountain estate on a 3G budget.",
+    tag: "Client rebuild · Design, brand & engineering",
+    outcome: "Owner keeps the codebase and edits it himself with BANG! · $0/mo retainer",
+    image: "/images/chicuinaco/site_redesign_hero.webp",
   },
   {
     slug: "colors-type-grids",
@@ -68,11 +81,11 @@ const FEATURED = [
     image: "/images/accent/01_accent_home_overview.png",
   },
   {
-    slug: "chb-corporate",
-    client: "Colon Hyphen Bracket",
-    title: "From persona-switching clipart to a principal-led product & architecture studio.",
-    tag: "Founder · Studio rebuild · 8 live products",
-    image: "/images/chb-corporate/after/01_chb_home_hero_after.webp",
+    slug: "pipes",
+    client: "Pipes",
+    title: "A knowledge marketplace where people get paid when AI reads their work.",
+    tag: "Founder & architect · Web, iOS, Android, desktop",
+    image: "/images/pipes/pipes-hero.png",
   },
   {
     slug: "marigold",
@@ -80,20 +93,6 @@ const FEATURED = [
     title: "Analyzing two million civic records without the data leaving the browser.",
     tag: "Architect · Zero-knowledge data",
     image: "/images/marigold/02_marigold_workspace_dashboard_kanban.png",
-  },
-  {
-    slug: "chicuinaco",
-    client: "Chicuinaco",
-    title: "A four-language site for a mountain estate on a 3G budget.",
-    tag: "Principal architect · Sovereign hospitality · BANG!",
-    image: "/images/chicuinaco/site_redesign_hero.webp",
-  },
-  {
-    slug: "asterisk",
-    client: "asterisk *",
-    title: "Write one post and adapt it for six social rooms, with WebGL watercolor shaders and zero OAuth lock-in.",
-    tag: "Creator & architect · Interactive watercolor · Open source",
-    image: "/images/asterisk/01_asterisk_hero.webp",
   },
   {
     slug: "semi",
@@ -105,20 +104,38 @@ const FEATURED = [
 ];
 
 const MORE = [
-  { slug: "asterisk", client: "asterisk *", title: "One-thought social tuner for six rooms + two-way Pipes bridge", year: "2026" },
-  { slug: "chicuinaco", client: "Chicuinaco", title: "Four-language estate & venue site with BANG! sovereignty", year: "2026" },
-  { slug: "chb-corporate", client: "Colon Hyphen Bracket", title: "Studio flagship redesign & 7-product punctuation suite", year: "2026" },
+  { slug: "asterisk", client: "asterisk *", title: "Write once, tune for six social rooms · WebGL watercolor shaders", year: "2026" },
+  { slug: "chb-corporate", client: "Colon Hyphen Bracket", title: "Studio flagship redesign & 8-product punctuation suite", year: "2026" },
   { slug: "cassandra", client: "Cassandra", title: "AI career agent with a single-task focus mode", year: "2025" },
   { slug: "superstar", client: "Superstar", title: "Private mobile AI reflection companion", year: "2025" },
   { slug: "clubhouse1099", client: "Clubhouse 1099", title: "Voice-first venture scout network", year: "2025" },
   { slug: "highdraw", client: "High Draw Golf", title: "Editorial commerce for golf apparel", year: "2025" },
   { slug: "ultralinq", client: "UltraLinq", title: "Cloud medical imaging & clinical reporting", year: "2015 – 2017" },
-  { slug: "foodler", client: "Foodler → Grubhub", title: "Marketplace checkout & live delivery tracking", year: "2010 – 2014" },
-  { slug: "semi", client: "Semi (; - ])", title: "Character consistency, uncapped memory & songs about open-source code", year: "2024 – 2026" },
+  { slug: "foodler", client: "Foodler → Grubhub", title: "Fraud workflow that cut chargebacks 83% ($6M → <$1M/yr)", year: "2010 – 2014" },
+];
+
+/* Keyword strip — mirrors the résumé's Core Competencies so humans and search engines can match roles. */
+const CAPABILITIES = [
+  {
+    label: "Design",
+    items: "0-to-1 product design · Design systems & tokens · Figma (Variables, Auto Layout, prototyping) · Information architecture · User research & usability testing · Accessibility (WCAG 2.2 AA)",
+  },
+  {
+    label: "Build",
+    items: "TypeScript · React · Next.js · Tailwind CSS · Storybook · SwiftUI · Jetpack Compose · Tauri / Rust · AI-assisted workflows",
+  },
+  {
+    label: "Domains",
+    items: "Regulated fintech & core banking (Fedwire, ACH, BSA/AML, custody) · HIPAA clinical & patient UX · Enterprise search · Data-dense analytics & visualization · Applied AI",
+  },
+  {
+    label: "Lead",
+    items: "Design direction & mentorship · Executive alignment · Design sprints · Service design · Hiring",
+  },
 ];
 
 const EXPERIENCE = [
-  { years: "2018 — Present", org: "Colon Hyphen Bracket, LLC", role: "Principal Product Designer & Client Studio (Short-Term Engagements & R&D)" },
+  { years: "2018 — Present", org: "Colon Hyphen Bracket, LLC", role: "Principal Product Designer & Systems Architect · independent studio, full-time since Sep 2024" },
   { years: "2022 — 2024", org: "Custodia Bank", role: "Lead Product Designer (First design hire)" },
   { years: "2021 — 2022", org: "Walmart (via PredictiveUX)", role: "Fractional / Consulting Lead Architect" },
   { years: "2020 — 2021", org: "UnitedHealth Group / Optum", role: "Senior Product Experience Designer" },
@@ -154,7 +171,7 @@ export default function Portfolio() {
               className="font-sans text-sm sm:text-base text-[#5C4840] mb-6 sm:mb-8"
             >
               <span className="text-[#FE299E] font-semibold mr-2">: - ]</span>
-              Staff Product Designer & Systems Architect
+              Principal Product Designer · Design Systems & UX Architect
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -173,7 +190,7 @@ export default function Portfolio() {
               className="mt-8 sm:mt-10 font-serif text-xl sm:text-2xl leading-[1.45] max-w-[40ch] text-[#3A2A22]"
             >
               15 years turning regulated, high-stakes systems into calm software, for banks, healthcare,
-              retail, and AI.
+              retail, and AI. I take it from Figma to production React myself.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -214,8 +231,11 @@ export default function Portfolio() {
             <div className="mt-4 flex items-center justify-between text-sm text-[#5C4840]">
               <span>Kyle Cyree · MBA, MFA</span>
               <span className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#2F9E5B]" /> Open to roles &amp; studio sprints
+                <span className="w-2 h-2 rounded-full bg-[#2F9E5B]" /> Available now
               </span>
+            </div>
+            <div className="mt-1.5 text-sm text-[#5C4840]" data-testid="hero-availability">
+              Remote · Raleigh, NC · Full-time, contract, or project
             </div>
           </motion.div>
         </div>
@@ -265,6 +285,11 @@ export default function Portfolio() {
                       <h3 className="mt-2 font-serif text-2xl sm:text-[28px] leading-[1.2] max-w-[28ch]">
                         {CASE_STUDY_META[p.slug]?.headline ?? p.title}
                       </h3>
+                      {p.outcome && (
+                        <div className="mt-3 text-[15px] leading-snug text-[#281B16] border-l-2 border-[#FE299E] pl-3 max-w-[46ch]">
+                          {p.outcome}
+                        </div>
+                      )}
                       <div className="mt-3 text-sm text-[#5C4840]">{p.tag}</div>
                     </div>
                     <ArrowUpRight className="w-6 h-6 shrink-0 mt-1 text-[#5C4840] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FE299E]" />
@@ -337,6 +362,17 @@ export default function Portfolio() {
               ))}
             </ul>
 
+            <dl className="mt-12 space-y-5" data-testid="capabilities">
+              {CAPABILITIES.map((c) => (
+                <div key={c.label} className="grid grid-cols-12 gap-4 items-baseline">
+                  <dt className="col-span-12 sm:col-span-3 font-mono text-[13px] uppercase tracking-[0.14em] text-[#B81468]">
+                    {c.label}
+                  </dt>
+                  <dd className="col-span-12 sm:col-span-9 text-[15px] leading-relaxed text-[#3A2A22]">{c.items}</dd>
+                </div>
+              ))}
+            </dl>
+
             <figure className="mt-14">
               <blockquote className="font-serif italic text-2xl sm:text-3xl leading-[1.35] text-[#281B16]">
                 “One of the rarest product architects I&apos;ve worked with. He bridges engineering, executive
@@ -363,7 +399,7 @@ export default function Portfolio() {
             Let&apos;s build something serious.
           </h2>
           <p className="mt-5 text-lg sm:text-xl text-[#5C4840] max-w-[48ch] mx-auto">
-            Open to Staff and Principal roles in product, design systems, and AI—as well as fixed $7,500 sprints and fractional partnerships (starting at $15k/mo). I reply to every note personally.
+            Open to Staff and Principal roles in product design, design systems, and AI—full-time or contract. I also take on client projects: website rebuilds, migrations off bad setups, and small web apps built from scratch. I reply to every note personally.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <button
