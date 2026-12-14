@@ -1043,7 +1043,7 @@ export function GET() {
     subtitle: "Senior Product Experience Designer • Flagship apps for 35M+ patients & Cybersecurity Triage",
     role: "Senior Product Experience Designer (Fusion)",
     scaleBadge: "35M+ patients • Flagship iOS & Android",
-    timeline: "2020 – 2021",
+    timeline: "Jul 2020 – Oct 2021",
     heroImage: "/artwork/enterprise-health.png",
     galleryImages: [
       {

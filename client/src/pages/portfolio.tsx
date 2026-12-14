@@ -137,11 +137,11 @@ const CAPABILITIES = [
 const EXPERIENCE = [
   { years: "2018 — Present", org: "Colon Hyphen Bracket, LLC", role: "Principal Product Designer & Systems Architect · independent studio, full-time since Sep 2024" },
   { years: "2022 — 2024", org: "Custodia Bank", role: "Lead Product Designer (First design hire)" },
-  { years: "2021 — 2022", org: "PredictiveUX (Walmart engagement)", role: "Senior UX/UI Design Consultant · Design Lead with Enterprise Knowledge" },
+  { years: "2021 — 2022", org: "PredictiveUX (Walmart engagement)", role: "Senior UX/UI Design Consultant · Design Lead on Walmart enterprise search (with Enterprise Knowledge) and RecoverX clinical UX · part-time alongside Custodia in 2022" },
   { years: "2020 — 2021", org: "UnitedHealth Group / Optum", role: "Senior Product Experience Designer" },
   { years: "2018 — 2020", org: "BLDG-25", role: "Director of Design (Fidelity Investments, IronNet, Martin Marietta)" },
   { years: "2015 — 2018", org: "UltraLinq Healthcare", role: "Lead Product Designer / Design Director" },
-  { years: "2014 — 2015", org: "ESO Fund", role: "MBA Intern, Marketing (Pre-IPO Equity Liquidity)" },
+  { years: "2014 — 2015", org: "ESO Fund", role: "Marketing Director & Associate (Pre-IPO Equity Liquidity · Palo Alto)" },
   { years: "2010 — 2014", org: "Foodler (Acquired by Grubhub)", role: "Director of Business Operations" },
   { years: "2001 — 2010", org: "Foundations & Craft", role: "Emerson Graduate Tutor, TECHniques Lab Founder" },
 ];
