@@ -1084,8 +1084,8 @@ export function GET() {
     slug: "walmart",
     client: "Walmart (via PredictiveUX)",
     title: "Enterprise Learning Management System (LMS) & Graph Search Paradigm",
-    subtitle: "Fractional / Consulting Lead Architect • Internal tools for 3M employees",
-    role: "Fractional / Consulting Lead Architect",
+    subtitle: "Senior UX/UI Design Consultant & Design Lead (PredictiveUX × Enterprise Knowledge) • Internal tools for 3M employees",
+    role: "Senior UX/UI Design Consultant · Design Lead",
     scaleBadge: "3M employees • Enterprise search & LMS",
     timeline: "Oct 2021 – Oct 2022",
     heroImage: "/images/walmart/walmart-search-results.png",
@@ -1182,7 +1182,7 @@ export function GET() {
     subtitle: "Lead Product Designer & Design Director • Zero-Latency Cloud DICOM Viewer & Structured Clinical Reporting",
     role: "Lead Product Designer & Design Director",
     scaleBadge: "Cloud DICOM PACS • Cardiovascular Imaging",
-    timeline: "2015 – 2017",
+    timeline: "Aug 2015 – Jan 2018",
     heroImage: "/artwork/enterprise-health.png",
     galleryImages: [
       {

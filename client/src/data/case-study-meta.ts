@@ -26,7 +26,7 @@ export const CASE_STUDY_META: Record<string, CaseStudyMeta> = {
   walmart: {
     name: "Walmart",
     headline: "Search and content tools for 3 million associates.",
-    myRole: "Fractional / Consulting Lead Architect",
+    myRole: "Senior UX/UI Design Consultant · Design Lead (via PredictiveUX)",
     domain: "Enterprise retail & LMS",
   },
   pipes: {

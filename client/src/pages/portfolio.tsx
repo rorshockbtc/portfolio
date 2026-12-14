@@ -61,7 +61,7 @@ const FEATURED: {
     slug: "walmart",
     client: "Walmart",
     title: "Search and content tools for 3 million associates.",
-    tag: "Senior UX architect · Enterprise search",
+    tag: "Design lead via PredictiveUX · Enterprise search",
     outcome: "Information architecture & design-system patterns for the flagship internal search platform",
     image: "/images/walmart/walmart-search-results.png",
   },
@@ -110,7 +110,7 @@ const MORE = [
   { slug: "superstar", client: "Superstar", title: "Private mobile AI reflection companion", year: "2025" },
   { slug: "clubhouse1099", client: "Clubhouse 1099", title: "Voice-first venture scout network", year: "2025" },
   { slug: "highdraw", client: "High Draw Golf", title: "Editorial commerce for golf apparel", year: "2025" },
-  { slug: "ultralinq", client: "UltraLinq", title: "Cloud medical imaging & clinical reporting", year: "2015 – 2017" },
+  { slug: "ultralinq", client: "UltraLinq", title: "Cloud medical imaging & clinical reporting", year: "2015 – 2018" },
   { slug: "foodler", client: "Foodler → Grubhub", title: "Fraud workflow that cut chargebacks 83% ($6M → <$1M/yr)", year: "2010 – 2014" },
 ];
 
@@ -137,11 +137,11 @@ const CAPABILITIES = [
 const EXPERIENCE = [
   { years: "2018 — Present", org: "Colon Hyphen Bracket, LLC", role: "Principal Product Designer & Systems Architect · independent studio, full-time since Sep 2024" },
   { years: "2022 — 2024", org: "Custodia Bank", role: "Lead Product Designer (First design hire)" },
-  { years: "2021 — 2022", org: "Walmart (via PredictiveUX)", role: "Fractional / Consulting Lead Architect" },
+  { years: "2021 — 2022", org: "PredictiveUX (Walmart engagement)", role: "Senior UX/UI Design Consultant · Design Lead with Enterprise Knowledge" },
   { years: "2020 — 2021", org: "UnitedHealth Group / Optum", role: "Senior Product Experience Designer" },
-  { years: "2018 — 2020", org: "BLDG-25", role: "Design Director (Fidelity Investments, IronNet, Martin Marietta)" },
-  { years: "2015 — 2017", org: "UltraLinq Healthcare", role: "Lead Product Designer / Design Director" },
-  { years: "2014 — 2015", org: "ESO Fund", role: "Marketing Director (Pre-IPO Equity Liquidity)" },
+  { years: "2018 — 2020", org: "BLDG-25", role: "Director of Design (Fidelity Investments, IronNet, Martin Marietta)" },
+  { years: "2015 — 2018", org: "UltraLinq Healthcare", role: "Lead Product Designer / Design Director" },
+  { years: "2014 — 2015", org: "ESO Fund", role: "MBA Intern, Marketing (Pre-IPO Equity Liquidity)" },
   { years: "2010 — 2014", org: "Foodler (Acquired by Grubhub)", role: "Director of Business Operations" },
   { years: "2001 — 2010", org: "Foundations & Craft", role: "Emerson Graduate Tutor, TECHniques Lab Founder" },
 ];
