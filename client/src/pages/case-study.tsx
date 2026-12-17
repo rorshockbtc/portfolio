@@ -3,7 +3,9 @@ import { useRoute, Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, X, Sparkles, Radio, Play, GitCommit, Layers } from "lucide-react";
 import { CASE_STUDIES, CASE_STUDY_ORDER, type CaseStudyData, type BeforeAfterPair, type LivestreamSpec } from "@/data/case-studies";
+import { CASE_STUDY_BLUEPRINTS } from "@/data/case-study-diagrams";
 import { CASE_STUDY_META } from "@/data/case-study-meta";
+import { BlueprintStage } from "@/components/case-study-blueprint";
 import { openContactModal } from "@/lib/contact-events";
 import NotFound from "@/pages/not-found";
 
@@ -460,7 +462,7 @@ export default function CaseStudyPage() {
     window.scrollTo(0, 0);
     if (study) document.title = `${meta?.name ?? study.client} — Kyle Cyree`;
     return () => {
-      document.title = "Kyle Cyree — Staff Product Designer & Systems Architect";
+      document.title = "Kyle Cyree | Product Designer & Design Systems Architect";
     };
   }, [slug, study, meta]);
 
@@ -482,6 +484,7 @@ export default function CaseStudyPage() {
   const headline = meta?.headline ?? study.title;
   const gallery = study.galleryImages.filter((g) => g.src !== study.heroImage);
   const cb = study.codebaseBreakdown;
+  const blueprint = study.blueprint ?? CASE_STUDY_BLUEPRINTS[study.slug];
 
   return (
     <article className="bg-[#EAE0D0] text-[#281B16]">
@@ -568,6 +571,9 @@ export default function CaseStudyPage() {
         </div>
       </div>
 
+      {/* Interactive Systems Architecture & UX Journey Blueprint */}
+      {blueprint && <BlueprintStage key={study.slug} blueprint={blueprint} />}
+
       {/* Before & After Transformation Carousel (if present) */}
       {study.beforeAfter && study.beforeAfter.length > 0 && (
         <BeforeAfterSection pairs={study.beforeAfter} />
@@ -628,7 +634,7 @@ export default function CaseStudyPage() {
               <h2 className="text-sm font-medium text-[#FE299E] pt-1.5">Deep dive</h2>
               <p className="mt-2 text-sm text-[#5C4840]">For engineers and design leads.</p>
             </div>
-            <div className="md:col-span-9">
+            <div className="md:col-span-9 min-w-0">
               {study.uiUxCraft && (
                 <DeepDive title="Interface craft">
                   <p>{study.uiUxCraft}</p>

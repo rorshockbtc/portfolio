@@ -1,3 +1,5 @@
+import type { CaseStudyBlueprint } from "./case-study-diagrams";
+
 export interface CaseStudyImage {
   src: string;
   title: string;
@@ -68,6 +70,7 @@ export interface CaseStudyData {
   heroImage: string;
   galleryImages: CaseStudyImage[];
   beforeAfter?: BeforeAfterPair[];
+  blueprint?: CaseStudyBlueprint;
   livestream?: LivestreamSpec;
   executiveSummary: string;
   challenge: string;
@@ -570,9 +573,9 @@ export const pipes = pgTable("pipes", {
 
   marigold: {
     slug: "marigold",
-    client: "Open-source civic tech",
-    title: "Marigold Insights: Zero-Cloud Civic Data & Election Audit Engine",
-    subtitle: "bolt.pipes.pink • In-Browser DuckDB-WASM, Fellegi-Sunter Linkage & Zero-PII Hydration",
+    client: "Open-source public data",
+    title: "Marigold Insights: Zero-Cloud Public Data & Citizen Intelligence Workbench",
+    subtitle: "bolt.pipes.pink • In-Browser DuckDB-WASM, Fellegi-Sunter Linkage & Zero-PII Client Hydration",
     role: "Architect, Lead Designer & Systems Builder",
     scaleBadge: "2,000,000+ records • Open source (AGPL-3.0)",
     timeline: "2026",
@@ -580,14 +583,14 @@ export const pipes = pgTable("pipes", {
     galleryImages: [
       {
         src: "/images/marigold/01_marigold_landing_hero.png",
-        title: "Marigold Insights: Non-Partisan Civic Data Exploration",
-        caption: "Public sandbox landing page. All data exploration happens in the browser, so no personal data is sent to a server.",
+        title: "Marigold Insights: Open Public-Source Data Exploration",
+        caption: "Public sandbox landing page. All data exploration happens in the browser, so multi-million-row public files can be analyzed locally without sending personal data to a server.",
         tag: "Public Portal",
       },
       {
         src: "/images/marigold/02_marigold_workspace_dashboard_kanban.png",
-        title: "Mississippi Fair Elections: 2,000,000+ Active Record Mission Kanban",
-        caption: "Local-compute workspace dashboard managing triage for 2,000,000+ active voter records with automated single-day registration surge cohort detection.",
+        title: "2,000,000+ Record Local-Compute Mission Kanban",
+        caption: "Local-compute workspace dashboard managing collaborative cohort triage across a 2,000,000+ row public registry dataset running 100% in browser memory.",
         tag: "Mission Kanban",
       },
       {
@@ -598,7 +601,7 @@ export const pipes = pgTable("pipes", {
       },
       {
         src: "/images/marigold/04_marigold_data_stories_ai_concierge.png",
-        title: "Data Investigation & AI Civic Concierge",
+        title: "Data Investigation & AI Research Concierge",
         caption: "Interactive data investigation console pairing local SQL queries with AI narrative generation and on-the-fly regional distribution charts.",
         tag: "Data Stories",
       },
@@ -610,35 +613,35 @@ export const pipes = pgTable("pipes", {
       },
     ],
     executiveSummary:
-      "Marigold (bolt.pipes.pink) is a zero-cloud analytical execution engine built for county clerks, election observers, and civic researchers, and designed to fit the election-security priority in FEMA's FY26 Homeland Security Grant Program. It makes Mississippi's huge, hard-to-open voter rolls workable with 100% in-browser DuckDB-WASM and Zero-PII cryptographic entity hydration.",
+      "Marigold (bolt.pipes.pink) is a zero-cloud analytical workbench built for citizens, public-health researchers, journalists, and local analysts to crowdsource intelligence from open public-source data. Vast public datasets—census tables, public health datasets, property records, agricultural and farm data, and state civic registries—are legally open to everyone yet practically locked away because millions of rows crash consumer spreadsheets. Marigold makes multi-million-row public files workable directly in any browser with DuckDB-WASM and Zero-PII cryptographic entity hydration.",
     challenge:
-      "Civic and voter datasets are massive (millions of rows) and routinely crash county clerk spreadsheets. Meanwhile, uploading citizen voter rolls to commercial cloud AI violates strict federal privacy laws and triggers catastrophic PII liabilities.",
+      "Public datasets across public health, census demographics, property records, agriculture, and state registries routinely span millions of rows—far too large for Excel or Google Sheets. At the same time, uploading public files that contain individual or household identifiers to commercial cloud databases or external AI models creates serious privacy liabilities and shuts out everyday citizens who want to explore their world and tell grounded data stories.",
     solution:
-      "Built bolt.pipes.pink to allow citizens and clerks to inspect voter rolls directly in the browser using DuckDB-WASM and OPFS. Pioneered 'Zero-PII Hydration': names and addresses are stripped and replaced with cryptographic entity hashes before reaching the LLM; the browser decrypts and re-hydrates real citizen names locally in client memory. Zero bytes of PII ever leave the user's desk.",
+      "Built bolt.pipes.pink so citizens and teams can open, link, and collaboratively investigate massive public datasets directly in the browser using DuckDB-WASM and OPFS. Pioneered 'Zero-PII Hydration': names and street addresses are stripped and replaced with cryptographic entity hashes locally before reaching the AI concierge; the browser decrypts and re-hydrates real labels in client memory. Zero bytes of PII ever leave the user's desk.",
     uiUxCraft:
-      "Designed an editorial civic workstation featuring a Calming Albers Sand palette (#F5EFE6), Mission Kanban for registration spike triage, interactive Fellegi-Sunter linkage simulators, and 'Mari'—an AI civic concierge who translates non-technical inquiries into local SQL queries and dynamic data stories.",
+      "Designed an editorial research workstation featuring a Calming Albers Sand palette (#F5EFE6), Mission Kanban for collaborative cohort triage, interactive Fellegi-Sunter linkage simulators, and 'Mari'—an AI research concierge who translates plain-English questions into local SQL queries and dynamic regional data stories.",
     systemsArchitecture:
-      "Runs 100% in client-side memory using DuckDB-WASM, SQLite, Web Workers, and Origin Private File System (OPFS). In-memory Fellegi-Sunter and Levenshtein probabilistic record linkage executes 1,000-pair benchmarks in 10.2ms with 100% precision and zero false accusations.",
+      "Runs 100% in client-side memory using DuckDB-WASM, SQLite, Web Workers, and Origin Private File System (OPFS). In-memory Fellegi-Sunter and Levenshtein probabilistic record linkage executes 1,000-pair benchmarks in 10.2ms with 100% precision and zero false matches.",
     metrics: [
-      { value: "2,000,000+", label: "Active Records", subtext: "Audited in-browser via DuckDB-WASM" },
+      { value: "2,000,000+", label: "Active Records", subtext: "Queried in-browser via DuckDB-WASM" },
       { value: "100%", label: "Linkage Precision", subtext: "Fellegi-Sunter benchmark" },
       { value: "0 Bytes", label: "Cloud Exposure", subtext: "100% local client memory" },
       { value: "10.2ms", label: "1,000-Pair Audit", subtext: "In-browser Web Worker speed" },
     ],
     outcomes: [
-      "Eliminated cloud PII liability by executing multi-gigabyte queries entirely within browser Web Workers.",
-      "Engineered Zero-PII cryptographic hashing protocol for private LLM demographic audits.",
-      "Built Mission Kanban and Fellegi-Sunter linkage lab benchmarked at 100% precision.",
-      "Qualified under mandatory 3% National Priority Area election security grant under HSGP.",
+      "Unlocked multi-million-row public datasets (census, public health, property, farm, and civic records) that crash consumer spreadsheets—entirely inside browser Web Workers.",
+      "Engineered Zero-PII cryptographic hashing protocol for private AI-assisted SQL exploration and demographic data stories.",
+      "Built collaborative Mission Kanban and Fellegi-Sunter record-linkage lab benchmarked at 100% precision in 10.2ms.",
+      "Eliminated cloud database hosting and PII egress liability with 100% local OPFS + DuckDB-WASM execution.",
     ],
     technologies: ["DuckDB-WASM", "SQLite in Browser", "Web Workers", "OPFS", "Fellegi-Sunter Linkage", "Zero-PII Cryptography"],
     liveUrl: "https://bolt.pipes.pink",
-    liveUrlLabel: "Launch Civic Sandbox (bolt.pipes.pink)",
+    liveUrlLabel: "Launch Public Data Sandbox (bolt.pipes.pink)",
     repoUrl: "https://github.com/rorshockbtc/marigold",
     codebaseBreakdown: {
       headline: "Zero-Cloud In-Browser DuckDB-WASM & Fellegi-Sunter Linkage Engine",
       philosophy:
-        "When handling 2,000,000+ active voter records, pushing citizen data to a cloud database or external LLM API creates catastrophic PII liability and violates federal election security statutes. I engineered Marigold to run entirely in client-side memory using DuckDB-WASM, Web Workers, and OPFS. The AI only ever sees cryptographically blinded hashes—real voter identities are re-hydrated locally in browser RAM.",
+        "When exploring 2,000,000+ public records across census, public health, property, farm, or state registries, pushing sensitive identifiers to a cloud database or external LLM creates unnecessary privacy liability and infrastructure cost. I engineered Marigold to run entirely in client-side memory using DuckDB-WASM, Web Workers, and OPFS. The AI only ever sees cryptographically blinded hashes—real labels are re-hydrated locally in browser RAM.",
       stackArchitecture: [
         {
           role: "In-Browser Analytical SQL Engine",
@@ -656,13 +659,13 @@ export const pipes = pgTable("pipes", {
           role: "Probabilistic Entity Resolution",
           tech: "Fellegi-Sunter Algorithm + Levenshtein Distance",
           rationale:
-            "Evaluates agreement/disagreement frequency weights across name, DOB, and street address. Benchmarked at 1,000 record pairs in 10.2ms with 100% precision and zero false accusations.",
+            "Evaluates agreement/disagreement frequency weights across names, dates, and addresses. Benchmarked at 1,000 record pairs in 10.2ms with 100% precision and zero false matches.",
         },
         {
           role: "Zero-PII Cryptographic Shield",
           tech: "Web Crypto API (AES-256-GCM + SHA-256 Nonces)",
           rationale:
-            "Blinds citizen identifiers into synthetic entity tokens before AI prompt generation. The browser decrypts and injects genuine names locally upon model response.",
+            "Blinds personal identifiers into synthetic entity tokens before AI prompt generation. The browser decrypts and injects genuine labels locally upon model response.",
         },
       ],
       codeSnippets: [
@@ -672,37 +675,37 @@ export const pipes = pgTable("pipes", {
           code: `// DuckDB-WASM Client-Side Execution Worker
 import * as duckdb from "@duckdb/duckdb-wasm";
 
-export async function executeVoterAudit(query: string, localBuffer: Uint8Array) {
+export async function executePublicDatasetQuery(query: string, localBuffer: Uint8Array) {
   const db = await duckdb.AsyncDuckDB.create(bundle);
   const conn = await db.connect();
   
   // Register local OPFS Parquet or CSV buffer with Zero Cloud Egress
-  await db.registerFileBuffer("voter_roll.parquet", localBuffer);
+  await db.registerFileBuffer("public_records.parquet", localBuffer);
   
   // Execute high-throughput analytical query in-browser
   const table = await conn.query(query);
   return table.toArray().map((row) => row.toJSON());
 }`,
           explanation:
-            "Executes analytical queries directly in the client's browser Web Worker, guaranteeing zero bytes of sensitive voter rolls ever leave the local machine.",
+            "Executes analytical queries directly in the client's browser Web Worker, guaranteeing zero bytes of sensitive public records ever leave the local machine.",
         },
         {
           title: "Zero-PII Client Hydration Protocol (client/src/lib/zero-pii.ts)",
           language: "typescript",
           code: `// Deterministic Token Blinding for LLM Safe Context
 export interface BlindingMap {
-  [blindId: string]: { realName: string; precinct: string };
+  [blindId: string]: { realName: string; regionCode: string };
 }
 
-export function blindVoterRecord(record: VoterRecord): { blindedContext: string; map: BlindingMap } {
+export function blindEntityRecord(record: PublicRecord): { blindedContext: string; map: BlindingMap } {
   const blindToken = "ENT_" + crypto.randomUUID().slice(0, 8);
   return {
-    blindedContext: \`Subject \${blindToken} registered in precinct \${record.precinctCode}\`,
-    map: { [blindToken]: { realName: record.fullName, precinct: record.precinctCode } }
+    blindedContext: \`Entity \${blindToken} recorded in region \${record.regionCode}\`,
+    map: { [blindToken]: { realName: record.fullName, regionCode: record.regionCode } }
   };
 }`,
           explanation:
-            "Replaces real names with cryptographic tokens prior to LLM analysis, re-hydrating identity client-side upon response.",
+            "Replaces real identifiers with cryptographic tokens prior to LLM analysis, re-hydrating labels client-side upon response.",
         },
       ],
     },

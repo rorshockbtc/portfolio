@@ -49,9 +49,9 @@ export const CASE_STUDY_META: Record<string, CaseStudyMeta> = {
   },
   marigold: {
     name: "Marigold",
-    headline: "Analyzing two million civic records without the data leaving the browser.",
+    headline: "Exploring two million public records in the browser—too big for spreadsheets, zero data sent to the cloud.",
     myRole: "Architect & lead designer",
-    domain: "Zero-knowledge data",
+    domain: "Public data · Zero-knowledge DuckDB-WASM",
   },
   chicuinaco: {
     name: "Chicuinaco",
