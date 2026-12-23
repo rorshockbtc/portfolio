@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { openContactModal } from "@/lib/contact-events";
+import { useActiveLens } from "@/lib/use-active-lens";
 
 const links = [
   { label: "Work", targetId: "work" },
@@ -12,6 +13,7 @@ const links = [
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [location, setLocation] = useLocation();
+  const lens = useActiveLens();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,8 +23,8 @@ export default function Navigation() {
   }, []);
 
   const go = (id: string) => {
-    if (location !== "/") {
-      setLocation("/");
+    if (location !== lens.path) {
+      setLocation(lens.path);
       setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 150);
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -44,7 +46,7 @@ export default function Navigation() {
         aria-label="Main navigation"
         data-testid="nav-main"
       >
-        <Link href="/" className="no-underline text-[#281B16] flex items-baseline gap-2.5" data-testid="nav-logo">
+        <Link href={lens.path} className="no-underline text-[#281B16] flex items-baseline gap-2.5" data-testid="nav-logo">
           <span className="font-sans font-bold text-[#FE299E] tracking-[0.06em]">: - ]</span>
           <span className="font-serif text-2xl leading-none">Kyle Cyree</span>
         </Link>
@@ -61,8 +63,8 @@ export default function Navigation() {
             </button>
           ))}
           <a
-            href="/resumes/kyle-cyree-resume.pdf"
-            download="Resume - Kyle Cyree.pdf"
+            href={lens.resume}
+            download={lens.resumeDownloadName}
             className="hidden sm:inline-flex items-center min-h-[44px] text-[15px] text-[#3A2A22] hover:text-[#FE299E] transition-colors no-underline"
             data-testid="nav-link-resume"
           >
@@ -78,7 +80,7 @@ export default function Navigation() {
             Studio ↗
           </a>
           <button
-            onClick={() => openContactModal("Full-time role")}
+            onClick={() => openContactModal(lens.contactSubject)}
             className="min-h-[44px] px-5 inline-flex items-center rounded-full bg-[#281B16] hover:bg-[#FE299E] text-[#F2EAE0] text-sm font-medium transition-colors cursor-pointer"
             data-testid="nav-cta-contact"
           >

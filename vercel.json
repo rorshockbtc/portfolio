@@ -9,6 +9,10 @@
     { "source": "/contact/:path*", "destination": "https://colonhyphenbracket.pink/contact", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/design-engineer", "destination": "/design-engineer/index.html" },
+    { "source": "/solutions", "destination": "/solutions/index.html" },
+    { "source": "/product", "destination": "/product/index.html" },
+    { "source": "/bizops", "destination": "/bizops/index.html" },
     {
       "source": "/case-studies/:slug",
       "destination": "/case-studies/:slug/index.html"

@@ -1,11 +1,13 @@
 import { useLocation } from "wouter";
+import { useActiveLens } from "@/lib/use-active-lens";
 
 export default function MobileNav() {
   const [location, setLocation] = useLocation();
+  const lens = useActiveLens();
 
   const go = (id: string) => {
-    if (location !== "/") {
-      setLocation("/");
+    if (location !== lens.path) {
+      setLocation(lens.path);
       setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 150);
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -21,7 +23,7 @@ export default function MobileNav() {
         <button onClick={() => go("work")} className={item}>Work</button>
         <button onClick={() => go("about")} className={item}>About</button>
         <button onClick={() => go("recommendations")} className={item}>Reviews</button>
-        <a href="/resumes/kyle-cyree-resume.pdf" download="Resume - Kyle Cyree.pdf" className={item}>Résumé</a>
+        <a href={lens.resume} download={lens.resumeDownloadName} className={item}>Résumé</a>
       </div>
     </div>
   );

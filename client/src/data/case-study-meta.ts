@@ -97,7 +97,7 @@ export const CASE_STUDY_META: Record<string, CaseStudyMeta> = {
   },
   foodler: {
     name: "Foodler → Grubhub",
-    headline: "Checkout and live delivery tracking for a marketplace Grubhub acquired.",
+    headline: "A fraud workflow that cut chargebacks 83% for a marketplace Grubhub acquired.",
     myRole: "Director of Business Operations",
     domain: "Consumer marketplace & fraud defense",
   },

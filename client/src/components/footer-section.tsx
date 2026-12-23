@@ -1,4 +1,7 @@
+import { useActiveLens } from "@/lib/use-active-lens";
+
 export default function FooterSection() {
+  const lens = useActiveLens();
   const link =
     "inline-flex items-center min-h-[44px] text-[#F2EAE0]/75 hover:text-[#FE299E] no-underline transition-colors";
   return (
@@ -13,7 +16,7 @@ export default function FooterSection() {
           <nav className="flex flex-wrap gap-x-7 gap-y-1" aria-label="Footer">
             <a href="https://www.linkedin.com/in/kyle-cyree/" target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
             <a href="https://github.com/rorshockbtc" target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
-            <a href="/resumes/kyle-cyree-resume.pdf" download="Resume - Kyle Cyree.pdf" className={link}>Résumé</a>
+            <a href={lens.resume} download={lens.resumeDownloadName} className={link}>Résumé</a>
             <a href="https://colonhyphenbracket.pink" target="_blank" rel="noopener noreferrer" className={link}>Colon Hyphen Bracket ↗</a>
           </nav>
         </div>

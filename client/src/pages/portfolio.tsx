@@ -1,12 +1,14 @@
 import { Link } from "wouter";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { openContactModal } from "@/lib/contact-events";
 import { CASE_STUDY_META } from "@/data/case-study-meta";
 import { RecommendationsSection } from "@/components/recommendations-section";
+import { ROLE_LENSES, PLUG_IN, type LensSlug } from "@/data/role-lenses";
+import { useActiveLens } from "@/lib/use-active-lens";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const RESUME = "/resumes/kyle-cyree-resume.pdf";
 
 function FadeUp({
   children,
@@ -30,17 +32,19 @@ function FadeUp({
   );
 }
 
-/* ─── Selected work: enterprise proof first, then client work, then shipped R&D ───
+/* ─── Work cards: every project that can appear in a lens's 8-card grid ───
  * `outcome` lines are drawn verbatim from the résumé (kyle-cyree-resume.pdf).
- * Never invent or inflate them (see AGENTS.md §2.4). */
-const FEATURED: {
+ * Never invent or inflate them (see AGENTS.md §2.4). Order per lens lives in data/role-lenses.ts. */
+type WorkCard = {
   slug: string;
   client: string;
   title: string;
   tag: string;
   image: string;
   outcome?: string;
-}[] = [
+};
+
+const WORK_CARDS: WorkCard[] = [
   {
     slug: "custodia",
     client: "Custodia Bank",
@@ -105,9 +109,29 @@ const FEATURED: {
     outcome: "Uncapped opt-in Pipes memory · Accént 3.0 Warm Sandstone & Plain-English Song Decoders",
     image: "/images/semi/01_semi_hero.webp",
   },
+  {
+    slug: "chicuinaco",
+    client: "Chicuinaco · client",
+    title: "A four-language site for a mountain estate on a 3G budget.",
+    tag: "Client rebuild · Design, brand & engineering",
+    outcome: "Owner keeps the codebase and edits it himself with BANG! · $0/mo retainer",
+    image: "/images/chicuinaco/site_redesign_hero.webp",
+  },
+  {
+    slug: "foodler",
+    client: "Foodler → Grubhub",
+    title: "A fraud workflow that cut chargebacks 83% for a marketplace Grubhub acquired.",
+    tag: "Director of Business Operations · Marketplace operations",
+    outcome: "Chargebacks cut 83% ($6M → under $1M/yr) · $500M+ cumulative order volume",
+    image: "/artwork/enterprise-fraud.png",
+  },
 ];
 
-const MORE = [
+const CARD_BY_SLUG: Record<string, WorkCard> = Object.fromEntries(WORK_CARDS.map((c) => [c.slug, c]));
+
+const ALL_MORE = [
+  { slug: "asterisk", client: "asterisk *", title: "Write once, tune for six social rooms · WebGL watercolor shaders", year: "2026" },
+  { slug: "semi", client: "Semi (; - ])", title: "AI character with opt-in memory & songs about open-source code", year: "2024 – 2026" },
   { slug: "chicuinaco", client: "Chicuinaco · client", title: "Four-language mountain estate site · $0/mo retainer with BANG! local editing", year: "2026" },
   { slug: "chb-corporate", client: "Colon Hyphen Bracket", title: "Studio flagship redesign & 8-product punctuation suite", year: "2026" },
   { slug: "cassandra", client: "Cassandra", title: "AI career agent with a single-task focus mode", year: "2025" },
@@ -161,7 +185,18 @@ const LOGOS = [
   "Foodler → Grubhub",
 ];
 
-export default function Portfolio() {
+export default function Portfolio({ lensSlug = "default" }: { lensSlug?: LensSlug }) {
+  // Register the lens for this session (nav/résumé links follow it), then read it explicitly.
+  useActiveLens();
+  const lens = ROLE_LENSES[lensSlug];
+  const RESUME = lens.resume;
+  const featured = lens.featured.map((s) => CARD_BY_SLUG[s]).filter(Boolean);
+  const more = ALL_MORE.filter((m) => !lens.featured.includes(m.slug));
+
+  useEffect(() => {
+    document.title = lens.seoTitle;
+  }, [lens]);
+
   return (
     <div className="bg-[#EAE0D0] text-[#281B16]">
       {/* ── Hero ───────────────────────────────────────────── */}
@@ -175,7 +210,7 @@ export default function Portfolio() {
               className="font-sans text-sm sm:text-base text-[#5C4840] mb-6 sm:mb-8"
             >
               <span className="text-[#FE299E] font-semibold mr-2">: - ]</span>
-              Product Designer · Design Systems & UX Architect
+              {lens.eyebrow}
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -193,8 +228,7 @@ export default function Portfolio() {
               transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
               className="mt-8 sm:mt-10 font-serif text-xl sm:text-2xl leading-[1.45] max-w-[40ch] text-[#3A2A22]"
             >
-              15 years turning regulated, high-stakes systems into calm software, for banks, healthcare,
-              retail, and AI. I take it from Figma to production React myself.
+              {lens.subhead}
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -211,7 +245,7 @@ export default function Portfolio() {
               </a>
               <a
                 href={RESUME}
-                download="Resume - Kyle Cyree.pdf"
+                download={lens.resumeDownloadName}
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-[#281B16] text-[#281B16] hover:bg-[#281B16] hover:text-[#F2EAE0] transition-colors text-base font-medium no-underline"
                 data-testid="button-download-resume-hero"
               >
@@ -257,6 +291,41 @@ export default function Portfolio() {
         </FadeUp>
       </section>
 
+      {/* ── Where I plug in ── converged product-team roles, plainly stated ── */}
+      <section className="px-5 sm:px-10 lg:px-16 pb-20 sm:pb-28" data-testid="section-plug-in">
+        <div className="max-w-[1280px] mx-auto">
+          <FadeUp className="grid lg:grid-cols-12 gap-6 lg:gap-16 items-end mb-10 sm:mb-12">
+            <h2 className="lg:col-span-5 font-serif font-light text-4xl sm:text-5xl tracking-[-0.02em]">
+              Where I plug in
+            </h2>
+            <p className="lg:col-span-7 text-lg leading-relaxed text-[#3A2A22] max-w-[58ch]">
+              Titles mean different things at different companies. On the teams I join, design, front-end code,
+              and product decisions happen together—and I can own any of them.
+            </p>
+          </FadeUp>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-[#D3C7B5]">
+            {PLUG_IN.map((p, i) => {
+              const focused = lens.plugInFocus === i;
+              return (
+                <FadeUp
+                  key={p.label}
+                  delay={i * 0.06}
+                  className={`pt-6 pb-8 sm:pr-8 border-b lg:border-b-0 border-[#D3C7B5] ${
+                    focused ? "border-t-2 border-t-[#FE299E] -mt-px" : ""
+                  }`}
+                >
+                  <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-[#B81468]">
+                    {String(i + 1).padStart(2, "0")} · {p.label}
+                  </div>
+                  <p className="mt-3 text-[16px] leading-relaxed text-[#281B16] max-w-[34ch]">{p.body}</p>
+                  <p className="mt-3 text-sm text-[#5C4840]">{p.titles}</p>
+                </FadeUp>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* ── Selected work ──────────────────────────────────── */}
       <section id="work" className="scroll-mt-24 px-5 sm:px-10 lg:px-16 py-20 sm:py-28 bg-[#F2EAE0]" data-testid="section-selected-work">
         <div className="max-w-[1280px] mx-auto">
@@ -268,7 +337,7 @@ export default function Portfolio() {
           </FadeUp>
 
           <div className="grid md:grid-cols-2 gap-x-8 gap-y-14 sm:gap-y-20">
-            {FEATURED.map((p, i) => (
+            {featured.map((p, i) => (
               <FadeUp key={p.slug} delay={(i % 2) * 0.08}>
                 <Link
                   href={`/case-studies/${p.slug}`}
@@ -307,7 +376,7 @@ export default function Portfolio() {
           <FadeUp className="mt-24 sm:mt-32">
             <h3 className="font-serif text-3xl mb-6">More work</h3>
             <ul className="border-t border-[#D3C7B5]">
-              {MORE.map((m) => (
+              {more.map((m) => (
                 <li key={m.slug} className="border-b border-[#D3C7B5]">
                   <Link
                     href={`/case-studies/${m.slug}`}
@@ -348,7 +417,7 @@ export default function Portfolio() {
             </div>
             <a
               href={RESUME}
-              download="Resume - Kyle Cyree.pdf"
+              download={lens.resumeDownloadName}
               className="mt-8 inline-flex items-center gap-2 text-base font-medium text-[#281B16] hover:text-[#FE299E] no-underline border-b border-[#281B16]/30 hover:border-[#FE299E] pb-1"
             >
               <Download className="w-4 h-4" /> Download résumé (PDF)
@@ -403,11 +472,11 @@ export default function Portfolio() {
             Let&apos;s build something serious.
           </h2>
           <p className="mt-5 text-lg sm:text-xl text-[#5C4840] max-w-[48ch] mx-auto">
-            Open to Senior, Lead, Staff, and Principal roles in product design, design systems, and AI—full-time, contract, or contract-to-hire. I also take on client projects: website rebuilds, migrations off bad setups, and small web apps built from scratch. I reply to every note personally.
+            {lens.openTo} I reply to every note personally.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <button
-              onClick={() => openContactModal("Full-time role")}
+              onClick={() => openContactModal(lens.contactSubject)}
               className="inline-flex items-center gap-2.5 min-h-[44px] px-8 py-4 rounded-full bg-[#FE299E] hover:bg-[#D1007E] text-white text-base font-medium cursor-pointer"
               data-testid="button-contact-close"
             >

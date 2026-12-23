@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { CASE_STUDIES } from "../client/src/data/case-studies.ts";
+import { NON_DEFAULT_LENSES } from "../client/src/data/role-lenses.ts";
 
 const ROOT = process.cwd();
 const DIST_DIR = path.resolve(ROOT, "dist");
@@ -149,6 +150,28 @@ for (const [slug, study] of Object.entries(CASE_STUDIES)) {
   fs.writeFileSync(path.resolve(studioDir, "index.html"), studioHtml, "utf-8");
 }
 
+// Generate role-lens entry points (/design-engineer, /solutions, /product, /bizops).
+// These are shareable application links, so they carry their own title/OG card but are
+// kept out of search results (noindex) to avoid near-duplicate homepages.
+for (const lens of NON_DEFAULT_LENSES) {
+  const url = `https://hire.colonhyphenbracket.pink${lens.path}`;
+  const html = baseHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(lens.seoTitle)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(lens.seoDescription)}" />`)
+    .replace(/<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="noindex, follow" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(lens.seoTitle)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(lens.seoDescription)}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(lens.seoTitle)}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(lens.seoTitle)}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(lens.seoDescription)}" />`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escapeHtml(lens.seoTitle)}" />`);
+  const dir = path.resolve(DIST_DIR, lens.path.replace(/^\//, ""));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.resolve(dir, "index.html"), html, "utf-8");
+}
+
 // Generate robots.txt
 const robotsTxt = `User-agent: *
 Allow: /
@@ -190,5 +213,5 @@ fs.writeFileSync(path.resolve(DIST_DIR, "sitemap.xml"), sitemapXml, "utf-8");
 fs.writeFileSync(path.resolve(ROOT, "client/public/sitemap.xml"), sitemapXml, "utf-8");
 
 console.log(
-  `Generated static SEO/OG entry points for /studio and ${Object.keys(CASE_STUDIES).length} case studies, plus robots.txt and sitemap.xml.`
+  `Generated static SEO/OG entry points for /studio, ${NON_DEFAULT_LENSES.length} role lenses, and ${Object.keys(CASE_STUDIES).length} case studies, plus robots.txt and sitemap.xml.`
 );

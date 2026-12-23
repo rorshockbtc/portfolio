@@ -8,6 +8,7 @@ import Layout from "@/components/layout";
 import Portfolio from "@/pages/portfolio";
 import { lazy, Suspense } from "react";
 import NotFound from "@/pages/not-found";
+import { NON_DEFAULT_LENSES } from "@/data/role-lenses";
 
 // Secondary routes load on demand so the homepage ships less JavaScript.
 const CaseStudyPage = lazy(() => import("@/pages/case-study"));
@@ -23,7 +24,13 @@ function Router() {
       <Route>
         <Layout>
           <Switch>
-            <Route path="/" component={Portfolio} />
+            <Route path="/">{() => <Portfolio />}</Route>
+            {/* Role lenses: same portfolio, framed for a specific hiring manager */}
+            {NON_DEFAULT_LENSES.map((lens) => (
+              <Route key={lens.slug} path={lens.path}>
+                {() => <Portfolio lensSlug={lens.slug} />}
+              </Route>
+            ))}
             <Route path="/case-studies/:slug" component={CaseStudyPage} />
             <Route path="/studio">{() => { window.location.replace("https://colonhyphenbracket.pink/studio"); return null; }}</Route>
             <Route path="/contact">{() => { window.location.replace("https://colonhyphenbracket.pink/contact"); return null; }}</Route>

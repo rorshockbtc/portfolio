@@ -7,6 +7,7 @@ import { CASE_STUDY_BLUEPRINTS } from "@/data/case-study-diagrams";
 import { CASE_STUDY_META } from "@/data/case-study-meta";
 import { BlueprintStage } from "@/components/case-study-blueprint";
 import { openContactModal } from "@/lib/contact-events";
+import { useActiveLens } from "@/lib/use-active-lens";
 import NotFound from "@/pages/not-found";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -448,6 +449,7 @@ function LivestreamSection({ spec, liveUrl }: { spec: LivestreamSpec; liveUrl?: 
 
 export default function CaseStudyPage() {
   const [, params] = useRoute("/case-studies/:slug");
+  const lens = useActiveLens();
   const slug = params?.slug || "";
   const study: CaseStudyData | undefined = CASE_STUDIES[slug];
   const meta = CASE_STUDY_META[slug];
@@ -462,7 +464,7 @@ export default function CaseStudyPage() {
     window.scrollTo(0, 0);
     if (study) document.title = `${meta?.name ?? study.client} — Kyle Cyree`;
     return () => {
-      document.title = "Kyle Cyree | Product Designer & Design Systems Architect";
+      document.title = "Kyle Cyree | Product Designer, Design Engineer & Systems Architect";
     };
   }, [slug, study, meta]);
 
@@ -485,13 +487,14 @@ export default function CaseStudyPage() {
   const gallery = study.galleryImages.filter((g) => g.src !== study.heroImage);
   const cb = study.codebaseBreakdown;
   const blueprint = study.blueprint ?? CASE_STUDY_BLUEPRINTS[study.slug];
+  const workHref = lens.path === "/" ? "/#work" : `${lens.path}#work`;
 
   return (
     <article className="bg-[#EAE0D0] text-[#281B16]">
       {/* ── Hero ── */}
       <header className="px-5 sm:px-10 lg:px-16 pt-12 sm:pt-20 pb-12">
         <div className="max-w-[1280px] mx-auto">
-          <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-[#5C4840] hover:text-[#FE299E] no-underline">
+          <Link href={workHref} className="inline-flex items-center gap-2 text-sm text-[#5C4840] hover:text-[#FE299E] no-underline">
             <ArrowLeft className="w-4 h-4" /> All work
           </Link>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}>
@@ -748,7 +751,7 @@ export default function CaseStudyPage() {
             </Link>
           </div>
           <div className="max-w-[1280px] mx-auto mt-16 pt-8 border-t border-[#D3C7B5] flex flex-wrap items-center justify-between gap-4">
-            <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-[#5C4840] hover:text-[#FE299E] no-underline">
+            <Link href={workHref} className="inline-flex items-center gap-2 text-sm text-[#5C4840] hover:text-[#FE299E] no-underline">
               <ArrowLeft className="w-4 h-4" /> All work
             </Link>
             <button
