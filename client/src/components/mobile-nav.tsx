@@ -1,5 +1,6 @@
 import { useLocation } from "wouter";
 import { useActiveLens } from "@/lib/use-active-lens";
+import { trackEvent } from "@/lib/ga4";
 
 export default function MobileNav() {
   const [location, setLocation] = useLocation();
@@ -23,7 +24,7 @@ export default function MobileNav() {
         <button onClick={() => go("work")} className={item}>Work</button>
         <button onClick={() => go("about")} className={item}>About</button>
         <button onClick={() => go("recommendations")} className={item}>Reviews</button>
-        <a href={lens.resume} download={lens.resumeDownloadName} className={item}>Résumé</a>
+        <a href={lens.resume} download={lens.resumeDownloadName} onClick={() => trackEvent("resume_download", { lens: lens.slug, file: lens.resumeDownloadName })} className={item}>Résumé</a>
       </div>
     </div>
   );

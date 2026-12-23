@@ -7,6 +7,7 @@ import { CASE_STUDY_META } from "@/data/case-study-meta";
 import { RecommendationsSection } from "@/components/recommendations-section";
 import { ROLE_LENSES, PLUG_IN, type LensSlug } from "@/data/role-lenses";
 import { useActiveLens } from "@/lib/use-active-lens";
+import { trackEvent } from "@/lib/ga4";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -246,6 +247,7 @@ export default function Portfolio({ lensSlug = "default" }: { lensSlug?: LensSlu
               <a
                 href={RESUME}
                 download={lens.resumeDownloadName}
+                onClick={() => trackEvent("resume_download", { lens: lens.slug, file: lens.resumeDownloadName })}
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-[#281B16] text-[#281B16] hover:bg-[#281B16] hover:text-[#F2EAE0] transition-colors text-base font-medium no-underline"
                 data-testid="button-download-resume-hero"
               >
@@ -418,6 +420,7 @@ export default function Portfolio({ lensSlug = "default" }: { lensSlug?: LensSlu
             <a
               href={RESUME}
               download={lens.resumeDownloadName}
+              onClick={() => trackEvent("resume_download", { lens: lens.slug, file: lens.resumeDownloadName })}
               className="mt-8 inline-flex items-center gap-2 text-base font-medium text-[#281B16] hover:text-[#FE299E] no-underline border-b border-[#281B16]/30 hover:border-[#FE299E] pb-1"
             >
               <Download className="w-4 h-4" /> Download résumé (PDF)
@@ -486,6 +489,7 @@ export default function Portfolio({ lensSlug = "default" }: { lensSlug?: LensSlu
               href="https://calendly.com/cubby-colonhyphenbracket/30min"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("calendly_click", { location: "portfolio_close", lens: lens.slug })}
               className="inline-flex items-center gap-2 min-h-[44px] px-8 py-4 rounded-full bg-[#281B16] hover:bg-[#FE299E] text-[#F2EAE0] hover:text-white transition-colors text-base font-medium no-underline"
               data-testid="button-calendly-close"
             >

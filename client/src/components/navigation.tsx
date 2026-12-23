@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { openContactModal } from "@/lib/contact-events";
 import { useActiveLens } from "@/lib/use-active-lens";
+import { trackEvent } from "@/lib/ga4";
 
 const links = [
   { label: "Work", targetId: "work" },
@@ -65,6 +66,7 @@ export default function Navigation() {
           <a
             href={lens.resume}
             download={lens.resumeDownloadName}
+            onClick={() => trackEvent("resume_download", { lens: lens.slug, file: lens.resumeDownloadName })}
             className="hidden sm:inline-flex items-center min-h-[44px] text-[15px] text-[#3A2A22] hover:text-[#FE299E] transition-colors no-underline"
             data-testid="nav-link-resume"
           >

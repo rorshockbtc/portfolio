@@ -1,4 +1,5 @@
 import { useActiveLens } from "@/lib/use-active-lens";
+import { trackEvent } from "@/lib/ga4";
 
 export default function FooterSection() {
   const lens = useActiveLens();
@@ -16,7 +17,7 @@ export default function FooterSection() {
           <nav className="flex flex-wrap gap-x-7 gap-y-1" aria-label="Footer">
             <a href="https://www.linkedin.com/in/kyle-cyree/" target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
             <a href="https://github.com/rorshockbtc" target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
-            <a href={lens.resume} download={lens.resumeDownloadName} className={link}>Résumé</a>
+            <a href={lens.resume} download={lens.resumeDownloadName} onClick={() => trackEvent("resume_download", { lens: lens.slug, file: lens.resumeDownloadName })} className={link}>Résumé</a>
             <a href="https://colonhyphenbracket.pink" target="_blank" rel="noopener noreferrer" className={link}>Colon Hyphen Bracket ↗</a>
           </nav>
         </div>
