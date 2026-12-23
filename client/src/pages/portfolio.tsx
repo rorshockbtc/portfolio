@@ -483,6 +483,15 @@ export default function Portfolio({ lensSlug = "default" }: { lensSlug?: LensSlu
               Get in touch <ArrowRight className="w-4 h-4" />
             </button>
             <a
+              href="https://calendly.com/cubby-colonhyphenbracket/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-8 py-4 rounded-full bg-[#281B16] hover:bg-[#FE299E] text-[#F2EAE0] hover:text-white transition-colors text-base font-medium no-underline"
+              data-testid="button-calendly-close"
+            >
+              Book a 30-min call <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
               href="mailto:cubby@colonhyphenbracket.pink"
               className="inline-flex items-center min-h-[44px] px-8 py-4 rounded-full border border-[#281B16] text-[#281B16] hover:bg-[#281B16] hover:text-[#F2EAE0] transition-colors text-base font-medium no-underline"
             >
